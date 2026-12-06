@@ -10,30 +10,44 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: linear-gradient(160deg, #fff7ed 0%, #fef2f2 45%, #f8fafc 100%);
       color: #0f172a;
-      min-height: 100vh;
-      padding: 16px 12px 40px;
+      height: 100vh;
+      overflow: hidden;
+      padding: 12px 12px 0;
     }
-    .wrap { max-width: 520px; margin: 0 auto; }
+    .wrap {
+      max-width: 520px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-fixed { flex-shrink: 0; }
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 24px;
+      padding-right: 2px;
+    }
     .hero {
       background: #ffffff;
-      border-radius: 16px;
-      padding: 18px 16px;
+      border-radius: 14px;
+      padding: 12px 14px;
       text-align: center;
-      box-shadow: 0 6px 24px rgba(234, 88, 12, 0.10);
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.10);
       border: 1px solid #fed7aa;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    .hero h1 { font-size: 18px; color: #c2410c; margin-bottom: 6px; }
-    .hero p { font-size: 13px; color: #475569; line-height: 1.45; }
+    .hero h1 { font-size: 17px; color: #c2410c; margin-bottom: 4px; }
+    .hero p { font-size: 12.5px; color: #475569; line-height: 1.4; }
     .search-box {
       background: #ffffff;
-      border-radius: 14px;
-      padding: 10px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
       border: 2px solid #fb923c;
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .pager {
       display: flex;
@@ -160,23 +174,27 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <h1>🛍️ Góc Săn Deal Shopee Chính Hãng</h1>
-      <p>Nhập mã số (STT) trong video hoặc tên sản phẩm để tìm nhanh!</p>
+    <div class="top-fixed">
+      <div class="hero">
+        <h1>🛍️ Góc Săn Deal Shopee Chính Hãng</h1>
+        <p>Nhập mã số (STT) trong video hoặc tên sản phẩm để tìm nhanh!</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="qInput" placeholder="🔍 Nhập mã STT (VD: 12) hoặc tên SP..." oninput="curPage=1; renderList()" />
+        <button type="button" onclick="clearSearch()">Xóa</button>
+      </div>
+
+      <div class="count-bar">
+        <span id="countTxt">Đang tải...</span>
+        <span>Nhấn vào sản phẩm để mở Shopee</span>
+      </div>
     </div>
 
-    <div class="search-box">
-      <input type="text" id="qInput" placeholder="🔍 Nhập mã STT (VD: 12) hoặc tên SP..." oninput="curPage=1; renderList()" />
-      <button type="button" onclick="clearSearch()">Xóa</button>
+    <div class="scroll-area" id="scrollArea">
+      <div id="listBox"></div>
+      <div id="pagerBox" class="pager"></div>
     </div>
-
-    <div class="count-bar">
-      <span id="countTxt">Đang tải...</span>
-      <span>Nhấn vào sản phẩm để mở Shopee</span>
-    </div>
-
-    <div id="listBox"></div>
-    <div id="pagerBox" class="pager"></div>
   </div>
 
   <script>
@@ -193,7 +211,8 @@
     function changePage(delta) {
       curPage += delta;
       renderList();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const sa = document.getElementById('scrollArea');
+      if (sa) sa.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function escHtml(s) {

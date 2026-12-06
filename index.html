@@ -175,10 +175,11 @@
 
     function renderList() {
       const q = (document.getElementById('qInput').value || '').trim().toLowerCase();
-      const filtered = !q ? BIO_PRODUCTS : BIO_PRODUCTS.filter(p => {
-        const sttStr = String(p.stt);
-        return sttStr === q || ('#' + sttStr) === q || sttStr.includes(q) || (p.name || '').toLowerCase().includes(q);
-      });
+      const isNum = /^#?\d+$/.test(q);
+      const numVal = isNum ? q.replace(/^#/, '') : '';
+      const filtered = !q ? BIO_PRODUCTS : (isNum
+        ? BIO_PRODUCTS.filter(p => String(p.stt) === numVal)
+        : BIO_PRODUCTS.filter(p => (p.name || '').toLowerCase().includes(q)));
       document.getElementById('countTxt').innerText = q
         ? `Tìm thấy ${filtered.length} sản phẩm cho "${q}"`
         : `Tổng cộng ${filtered.length} sản phẩm`;
@@ -189,9 +190,15 @@
         return;
       }
       box.innerHTML = filtered.slice(0, 120).map(p => {
-        const thumbHtml = p.img
-          ? `<img class="thumb" src="${escHtml(p.img)}" loading="lazy" onerror="this.outerHTML='<div class=\'thumb\'>🛍️</div>'">`
-          : `<div class="thumb">🛍️</div>`;
+        let thumbHtml = `<div class="thumb">🛍️</div>`;
+        if (p.img) {
+          const cleanU = p.img.toLowerCase().split('?')[0];
+          if (cleanU.endsWith('.mp4') || cleanU.endsWith('.mov') || cleanU.endsWith('.webm')) {
+            thumbHtml = `<video class="thumb" src="${escHtml(p.img)}#t=0.5" muted playsinline preload="metadata"></video>`;
+          } else {
+            thumbHtml = `<img class="thumb" src="${escHtml(p.img)}" loading="lazy" onerror="this.outerHTML='<div class=\'thumb\'>🛍️</div>'">`;
+          }
+        }
         return `<a class="card" href="${escHtml(p.url)}" target="_blank" rel="noopener">
           ${thumbHtml}
           <div class="info">

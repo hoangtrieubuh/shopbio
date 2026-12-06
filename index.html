@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Góc Săn Deal Shopee Chính Hãng</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #fff7ed 0%, #fef2f2 45%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 16px 12px 40px;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .hero {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(234, 88, 12, 0.10);
+      border: 1px solid #fed7aa;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 18px; color: #c2410c; margin-bottom: 6px; }
+    .hero p { font-size: 13px; color: #475569; line-height: 1.45; }
+    .search-box {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+      border: 2px solid #fb923c;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      background: transparent;
+    }
+    .search-box button {
+      background: #ea580c;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .count-bar {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0 4px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      border: 1px solid #f1f5f9;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s ease;
+    }
+    .card:active { transform: scale(0.98); }
+    .thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .info { flex: 1; min-width: 0; }
+    .stt-badge {
+      display: inline-block;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .price { font-size: 13px; font-weight: 800; color: #dc2626; }
+    .buy-btn {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .empty {
+      text-align: center;
+      padding: 30px 12px;
+      color: #64748b;
+      background: #ffffff;
+      border-radius: 14px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>🛍️ Góc Săn Deal Shopee Chính Hãng</h1>
+      <p>Nhập mã số (STT) trong video hoặc tên sản phẩm để tìm nhanh!</p>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="qInput" placeholder="🔍 Nhập mã STT (VD: 12) hoặc tên SP..." oninput="renderList()" />
+      <button type="button" onclick="clearSearch()">Xóa</button>
+    </div>
+
+    <div class="count-bar">
+      <span id="countTxt">Đang tải...</span>
+      <span>Nhấn vào sản phẩm để mở Shopee</span>
+    </div>
+
+    <div id="listBox"></div>
+  </div>
+
+  <script>
+    const BIO_PRODUCTS = [{"stt": 44, "name": "[Top Value] Khay Giấy Bạc Lót Nồi Chiên Không Dầu 22cm - Chịu Nhiệt Cao, Dễ Vệ Vinh - Có Sẵn 10, 30, 50 Khay", "price": "28.400đ", "img": "", "url": "https://s.shopee.vn/4VetsngzAh"}, {"stt": 43, "name": "Combo Khay Giấy Bạc Gumi Lót Nồi Chiên Không Dầu, Lò Nướng - Khuôn Đĩa Nhôm Đựng Thức Ăn, Thực Phẩm", "price": "52.000đ", "img": "", "url": "https://s.shopee.vn/4LLTgUhcVe"}, {"stt": 42, "name": "[TOP1 BÁN CHẠY] Nồi Chiên Hơi Nước OLIVO SF16 PRO Bản Có Chú Thích Tiếng Việt, 70 Chế Độ, Tặng Phụ Kiện INOX 304", "price": "5.490.000đ", "img": "", "url": "https://s.shopee.vn/4B23UBiFqb"}, {"stt": 41, "name": "Cuộn Giấy Nướng Chống Dính Shinsen - Inochi Lót Nồi Chiên Không Dầu, Lò Nướng, Chịu Nhiệt 220°C", "price": "27.900đ", "img": "", "url": "https://s.shopee.vn/40idHsitBY"}, {"stt": 40, "name": "Celasin Nồi Chiên Không Dầu Đa Năng Hấp Nướng, Công Nghệ Gió Nóng 360°, Lòng Nồi Inox, 80-200 Độ", "price": "1.450.000đ", "img": "", "url": "https://s.shopee.vn/3qPD5ZjWWV"}, {"stt": 39, "name": "Khay Giấy Bạc Lót Nồi Chiên Không Dầu Size 22Cm - Khuôn Giấy Bạc Đựng Thực Phẩm Tiện Lợi", "price": "43.000đ", "img": "", "url": "https://s.shopee.vn/3g5mtGk9rS"}, {"stt": 38, "name": "Combo 100 khay size 22cm  (nồi 5L - 12L) lót nồi chiên không dầu, lò nướng, đĩa nhôm đựng thức ăn", "price": "86.000đ", "img": "", "url": "https://s.shopee.vn/3VmMgxknCP"}, {"stt": 37, "name": "Khay Giấy Chống Dính Shinsen - Inochi Tròn 20cm 30 Tờ, Giấy Lót Nồi Chiên Không Dầu Chịu Nhiệt 220°C", "price": "52.200đ", "img": "", "url": "https://s.shopee.vn/3LSwUelQXM"}, {"stt": 36, "name": "[ Hỏa Tốc HCM ] Combo 50 Khay Giấy Bạc Bo Viền 22cm Dùng Cho Nồi Chiên Không Dầu Đựng Thực Phẩm", "price": "49.000đ", "img": "", "url": "https://s.shopee.vn/3B9WILm3sJ"}, {"stt": 35, "name": "Set 10 Khay Giấy Bạc Lót Nồi Chiên Không Dầu Dalato, Khay Nhôm Tròn Đựng Món Nướng Cỡ 18cm 22cm 24cm", "price": "15.000đ", "img": "", "url": "https://s.shopee.vn/30q662mhDG"}, {"stt": 34, "name": "[CHÍNH HÃNG] Nồi Chiên Hơi Nước OLIVO SF20 PRO - Dung Tích 20L - Thương Hiệu Mỹ - Bảo Hành 24 Tháng,", "price": "7.990.000đ", "img": "", "url": "https://s.shopee.vn/9pgQEZJ1O4"}, {"stt": 33, "name": "Nồi Chiên Hơi Nước Tapuho TMC20- Prime AI-80 Chức Năng- Phiên Bản Mới Nhất 2025", "price": "7.000.000đ", "img": "", "url": "https://s.shopee.vn/60ThfWXcAJ"}, {"stt": 32, "name": "[Độc quyền Online] Nồi chiên không dầu 6.5L Gaabor AF65M-BK01S dung tích lớn công suất 1400W nồi chiên", "price": "1.011.000đ", "img": "", "url": "https://s.shopee.vn/6An7rpWypK"}, {"stt": 31, "name": "AIMI Cọ Quét Dầu Silicon Chịu Nhiệt Chống Dính Làm Bánh BBQ Nồi Chiên Không Dầu Quét Bơ Dầu Ăn", "price": "34.952đ", "img": "", "url": "https://s.shopee.vn/6L6Y48WLUL"}, {"stt": 30, "name": "COMBO 100 Khay Giấy Bạc Lót Nồi Chiên Không Dầu, Khuôn Giấy Bạc Đựng Thực Phẩm Tiện Lợi Nhiều Size", "price": "74.288đ", "img": "", "url": "https://s.shopee.vn/6VPyGRVi9M"}, {"stt": 29, "name": "Combo 200 giấy lót nồi chiên ko dầu, giấy nến nồi chiên không dầu, giấy nến nướng bánh vuông GN100 Famistar", "price": "29.200đ", "img": "", "url": "https://s.shopee.vn/5LE0sIa9W7"}, {"stt": 28, "name": "COMBO 50 Giấy Lót Nồi Chiên Không Dầu Chống Dính JYoohome Khay Giấy Nến Đựng Thực Phẩm Lò Vi Sóng", "price": "34.703đ", "img": "", "url": "https://s.shopee.vn/5VXR4bZWB8"}, {"stt": 27, "name": "miralife Set 150 giấy chuyên dụng cho nồi chiên không dầu, thấm dầu thực phẩm, lót, nướng chảo, thiếc chảo nướng,", "price": "15.100đ", "img": "", "url": "https://s.shopee.vn/5fqrGuYsq9"}, {"stt": 26, "name": "COMBO 100 Miếng Giấy Lót Nồi Chiên Hình Khuôn Bánh Giấy, Nến Thấm Dầu Mỡ Bám Vào Nồi Chiên Không Dầu", "price": "15.900đ", "img": "", "url": "https://s.shopee.vn/5qAHTDYFVA"}, {"stt": 25, "name": "Mua Sỉ 100 Khay Giấy Bạc Lót Nồi Chiên Không Dầu, Lò Nướng - Khuôn Đĩa Nhôm Đựng Thức Ăn, Thực Phẩm Nhiều Size", "price": "45.000đ", "img": "", "url": "https://s.shopee.vn/7Kz5FySXSR"}, {"stt": 24, "name": "Giấy Lót Nồi Chiên Không Dầu Lò Vi Sóng Set 50 Miếng Vuông Khay Giấy Nến Vàng Đựng Thực Phẩm RIEM", "price": "23.500đ", "img": "", "url": "https://s.shopee.vn/7VIVSHRu7S"}, {"stt": 23, "name": "COMBO 50 Khay Giấy Bạc Lót Nồi Chiên Không Dầu - Khuôn Giấy Bạc Đựng Thực Phẩm Tiện Lợi", "price": "55.000đ", "img": "", "url": "https://s.shopee.vn/7fbveaRGmT"}, {"stt": 22, "name": "Nồi chiên không dầu mini 2L Gaabor AF20M-YE01S công suất 900W nóng nhanh nhỏ gọn giá rẻ văn phòng nhà trọ", "price": "561.000đ", "img": "", "url": "https://s.shopee.vn/7pvLqtQdRU"}, {"stt": 21, "name": "Nồi chiên không dầu CAMEL 15 lít/ 13 lít /12 lít/ 10 L Nồi chiên nướng đa năng tiện lợi [BH-12TH]", "price": "655.000đ", "img": "", "url": "https://s.shopee.vn/6fjOSkV4oF"}, {"stt": 20, "name": "Set Bát bạc Khay Giấy Nhôm Thiếc Cõ Lớn Dày Dặn Lót Nồi Chiên Không Dầu Đa Năng, Chịu Nhiệt(Khuôn 22cm)", "price": "21.900đ", "img": "", "url": "https://s.shopee.vn/6q2of3URTG"}, {"stt": 19, "name": "Combo 50 Khay Bạc Size 22cm Dùng Cho Nồi Chiên Không Dầu Tái Sử Dụng Khay Nướng Chịu Nhiệt | HomeMartOnline68", "price": "23.000đ", "img": "", "url": "https://s.shopee.vn/70MErMTo8H"}, {"stt": 18, "name": "Combo 50,100,150 khay size 22cm  lót nồi chiên không dầu, lò nướng, đĩa nhôm đựng thức ăn", "price": "45.000đ", "img": "", "url": "https://s.shopee.vn/7Aff3fTAnI"}, {"stt": 17, "name": "Combo 50,100,150 Khay Size 22cm và 24cm (Nồi 5L - 12L) Lót Nồi Chiên Không Dầu, Lò Nướng, Đĩa Nhôm Đựng Thức Ăn", "price": "30.780đ", "img": "", "url": "https://s.shopee.vn/3LSwUchlZX"}, {"stt": 16, "name": "Set 200 Miếng Giấy Nến Lót Thấm Hút Dầu Mỡ Dùng Nồi Chiên Không Dầu (Hàng Đủ)", "price": "16.862đ", "img": "", "url": "https://s.shopee.vn/3VmMgvh8EY"}, {"stt": 15, "name": "Bộ Khay Kèm Vỉ Lưới lọc dầu chất liệu inox đường kính 22cm, phù hợp sử dụng với nồi chiên không dầu", "price": "45.000đ", "img": "", "url": "https://s.shopee.vn/3g5mtEgUtZ"}, {"stt": 14, "name": "TOMLER Nồi chiên không dầu nồi chiên không khí 16L Nồi chiên không dầu đa năng Air Fryer Không khí bùng nổ Lò nướng", "price": "1.235.000đ", "img": "", "url": "https://s.shopee.vn/3qPD5XfrYa"}, {"stt": 13, "name": "Nồi chiên không dầu dung tích lớn dùng trong gia đình, nồi chiên không dầu điện, nồi chiên không dầu đa chức năng, thích", "price": "453.000đ", "img": "", "url": "https://s.shopee.vn/2gDFhOkIvL"}, {"stt": 12, "name": "Chảo nướng cho nồi chiên không dầu Power XL 5QT, khay nướng tròn chống dính 8.7'' 5QT, phụ kiện thay thế cho nồi không dầu, tấm nướng, tấm chiên giòn cho nồi chiên không dầu Ultrean Gourmia.", "price": "370.543đ", "img": "", "url": "https://s.shopee.vn/2qWfthjfaM"}, {"stt": 11, "name": "Nồi Chiên Không Dầu Camel 15L, Nồi Chiên Không Dầu Dung Tích Lớn, Nồi Chiên Không Dầu Đa Năng Tiện Dụng", "price": "699.000đ", "img": "", "url": "https://s.shopee.vn/30q660j2FN"}, {"stt": 10, "name": "Thai| Chảo Nướng Silicon Cho Nồi Chiên Không Khí Ninja Sl401 Nồi Chiên Không Khí 2 Chiếc Silicon Chảo Chiên Không Khí Cho Ninja Sl401 Nồi Chiên Không Khí 2 Nồi Chống Dính Chịu Nhiệt Cho Sức Khỏe", "price": "283.874đ", "img": "", "url": "https://s.shopee.vn/3B9WIJiOuO"}, {"stt": 9, "name": "Fenrow Có Thể Tái Sử Dụng Nồi Chiên Không Khí Lót Silicon Nướng Chảo Cho Nồi Chiên Không Khí 2 Chiếc Silicon Nồi Chiên Không Khí Cho Ninja Sl401 2 Nồi Chiên Không Khí Chống Dính Chịu Nhiệt Cho Sức Khỏe", "price": "269.850đ", "img": "", "url": "https://s.shopee.vn/4fyK54cgrf"}, {"stt": 8, "name": "Tấm nướng nồi chiên không khí 8QT cho nồi chiên không khí kỹ thuật số Gourmia GAF838, được nâng cấp Lớp phủ chống dính hai lớp Nồi chiên không khí Chảo nướng Chảo giòn Grate cho nồi chiên không khí Gourmia 8QT, Máy rửa chén", "price": "385.765đ", "img": "", "url": "https://s.shopee.vn/4qHkHNc3Wg"}, {"stt": 7, "name": "Tấm lót nồi chiên không khí bằng silicon cho nồi chiên không khí 6QT Chefman, 2 miếng lót giỏ nồi chiên không khí tái sử dụng màu đỏ, Giỏ silicon vuông 8,5 Inch, Phụ kiện nồi chiên không khí lớn", "price": "591.325đ", "img": "", "url": "https://s.shopee.vn/50bATgbQBh"}, {"stt": 6, "name": "Nồi chiên không dầu nồi chiên không khí 15L，nồi chiên mặt kính chịu nhiệt，nấu ăn không dầu，không khói dầu", "price": "1.399.999đ", "img": "", "url": "https://s.shopee.vn/5Auafzamqi"}, {"stt": 5, "name": "oimis Nồi chiên không dầu lật, nồi chiên không dầu xoay, phiên bản hai nồi, nồi chiên không dầu 2 trong 1, cỡ nhỏ1Người", "price": "4.121.469đ", "img": "", "url": "https://s.shopee.vn/40idHqfEDT"}, {"stt": 4, "name": "oimis Nồi chiên không dầu lật, nồi chiên không dầu xoay, phiên bản hai nồi, nồi chiên không dầu 2 trong 1, cỡ nhỏ1Người", "price": "3.423.987đ", "img": "", "url": "https://s.shopee.vn/4B23U9easU"}, {"stt": 3, "name": "[PO] Phụ kiện nồi chiên không khí có thể giặt được Chảo nướng silicon cho nồi chiên không khí 2 chiếc Tấm lót nồi chiên không khí bằng silicon cho nồi chiên không khí 2 nồi Ninja Sl401 Chịu nhiệt chống dính cho sức khỏe", "price": "283.874đ", "img": "", "url": "https://s.shopee.vn/4LLTgSdxXV"}, {"stt": 2, "name": "Shopeestore| Nồi Chiên Không Khí Silicon Lót Cho Ninja Sl401 Chảo Nướng Silicon Cho Nồi Chiên Không Khí 2 Chiếc Silicon Nồi Chiên Không Khí Lót Cho Ninja Sl401 Nồi Chiên Không Khí 2 Nồi Chống Dính Cho Sức Khỏe", "price": "283.874đ", "img": "", "url": "https://s.shopee.vn/4VetsldKCW"}, {"stt": 1, "name": "ARI Nồi Chiên Không Khí Chịu Nhiệt Cao Lót Chảo Nướng Silicon Cho Nồi Chiên Không Khí 2 Chiếc Silicon Nồi Chiên Không Khí Cho Ninja Sl401 Nồi Chiên Không Khí 2 Nồi Chống Dính Cho Sức Khỏe", "price": "325.705đ", "img": "", "url": "https://s.shopee.vn/gSBJiruyl"}];
+
+    function clearSearch() {
+      document.getElementById('qInput').value = '';
+      renderList();
+    }
+
+    function escHtml(s) {
+      return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function renderList() {
+      const q = (document.getElementById('qInput').value || '').trim().toLowerCase();
+      const filtered = !q ? BIO_PRODUCTS : BIO_PRODUCTS.filter(p => {
+        const sttStr = String(p.stt);
+        return sttStr === q || ('#' + sttStr) === q || sttStr.includes(q) || (p.name || '').toLowerCase().includes(q);
+      });
+      document.getElementById('countTxt').innerText = q
+        ? `Tìm thấy ${filtered.length} sản phẩm cho "${q}"`
+        : `Tổng cộng ${filtered.length} sản phẩm`;
+
+      const box = document.getElementById('listBox');
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">Không tìm thấy mã sản phẩm này. Thử xóa bớt từ khóa nhé!</div>';
+        return;
+      }
+      box.innerHTML = filtered.slice(0, 120).map(p => {
+        const thumbHtml = p.img
+          ? `<img class="thumb" src="${escHtml(p.img)}" loading="lazy" onerror="this.outerHTML='<div class=\'thumb\'>🛍️</div>'">`
+          : `<div class="thumb">🛍️</div>`;
+        return `<a class="card" href="${escHtml(p.url)}" target="_blank" rel="noopener">
+          ${thumbHtml}
+          <div class="info">
+            <span class="stt-badge">Mã #${p.stt}</span>
+            <div class="name">${escHtml(p.name)}</div>
+            <div class="bottom">
+              <span class="price">${p.price ? escHtml(p.price) : 'Giá ưu đãi Shopee'}</span>
+              <span class="buy-btn">Mua ngay →</span>
+            </div>
+          </div>
+        </a>`;
+      }).join('');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initId = params.get('id') || params.get('stt') || '';
+    if (initId) document.getElementById('qInput').value = initId;
+    renderList();
+  </script>
+</body>
+</html>
